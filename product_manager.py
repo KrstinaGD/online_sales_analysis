@@ -21,3 +21,11 @@ class ProductManager:
 
     def display_total_value(self):
         print(f"Ukupna vrijednost inventara: {self.total_inventory_value():.2f}")
+
+    def remove_product(self, name):
+        """Ukloni proizvod prema nazivu i vrati uklonjeni proizvod ili None."""
+        trazeni_naziv = name.strip().casefold()
+        for index, product in enumerate(self.products):
+            if product.name.casefold() == trazeni_naziv:
+                return self.products.pop(index)
+        return None
